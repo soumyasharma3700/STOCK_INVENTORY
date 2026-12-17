@@ -4,7 +4,7 @@
 // ============================================================================
 
 // Parameter: pDataFolder
-"C:\Users\soumy\.gemini\antigravity\scratch\inventory-stockout-analysis\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+"C:\Users\soumy\Documents\inventory-stockout-analysis\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
 
 // Query: dim_date
 let

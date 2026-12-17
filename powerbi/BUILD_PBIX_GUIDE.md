@@ -5,7 +5,7 @@
 2. Go to **Transform Data -> Manage Parameters -> New Parameter**:
    - Name: `pDataFolder`
    - Type: `Text`
-   - Current Value: `C:\Users\soumy\.gemini\antigravity\scratch\inventory-stockout-analysis\data\processed\`
+   - Current Value: `C:\Users\soumy\Documents\inventory-stockout-analysis\data\processed\`
 3. Open **Advanced Editor** for 7 blank queries and paste each table block from `powerbi/power_query_m_scripts.pq`:
    - `dim_date`
    - `dim_warehouse`
