@@ -1,0 +1,27 @@
+{
+  "name": "SupplyChainOperations",
+  "dataColors": [
+    "#1B365D",
+    "#0284C7",
+    "#D97706",
+    "#DC2626",
+    "#059669",
+    "#64748B",
+    "#4F46E5",
+    "#0D9488"
+  ],
+  "background": "#F8FAFC",
+  "foreground": "#0F172A",
+  "tableAccent": "#1B365D",
+  "good": "#059669",
+  "neutral": "#D97706",
+  "bad": "#DC2626",
+  "visualStyles": {
+    "*": {
+      "*": {
+        "background": [{ "color": { "solid": { "color": "#FFFFFF" } } }],
+        "border": [{ "show": true, "color": { "solid": { "color": "#E2E8F0" } }, "radius": 6 }]
+      }
+    }
+  }
+}

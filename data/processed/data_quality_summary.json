@@ -1,0 +1,25 @@
+{
+  "as_of_date": "2026-12-15",
+  "window_days": 180,
+  "service_level_z": 1.65,
+  "products_category_normalized": 6,
+  "products_missing_unit_cost_imputed": 2,
+  "sales_raw_rows": 24367,
+  "sales_invalid_date_dropped": 1,
+  "sales_future_date_dropped": 1,
+  "sales_clean_rows": 24365,
+  "inventory_raw_rows": 203,
+  "inventory_duplicates_removed": 3,
+  "inventory_negative_stock_rows": 6,
+  "inventory_clean_rows": 200,
+  "zero_sales_sku_wh_pairs": 26,
+  "stockout_sku_wh_pairs": 34,
+  "reorder_alert_sku_wh_pairs": 100,
+  "status_breakdown": {
+    "Healthy": 73,
+    "Reorder Needed": 67,
+    "Stock-Out": 34,
+    "Dead Stock": 25,
+    "Overstock": 1
+  }
+}

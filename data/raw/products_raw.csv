@@ -1,0 +1,61 @@
+sku_id,sku_name,category,supplier_id,unit_cost_inr,uom,abc_class,active_flag
+MRO-1001,Deep Groove Ball Bearing 6205-2RS,Bearings,SUP-101,,EA,B,Y
+MRO-1002,Tapered Roller Bearing 30206,Bearings,SUP-101,606.3,EA,A,Y
+MRO-1003,Pillow Block Unit UCP205,Bearings,SUP-101,901.6,EA,B,Y
+MRO-1004,Spherical Roller Bearing 22210,BEARINGS,SUP-101,2505.94,EA,C,Y
+MRO-1005,Needle Roller Bearing HK2020,Bearings,SUP-101,212.91,EA,C,Y
+MRO-1006,Angular Contact Bearing 7206B,Bearings,SUP-101,,EA,C,Y
+MRO-1007,Flanged Bearing Unit UCF204,Bearings,SUP-101,796.16,EA,B,Y
+MRO-1008,Thrust Ball Bearing 51108,Bearings,SUP-101,416.42,EA,C,Y
+MRO-1009,FR PVC Copper Cable 2.5 sqmm (90m),Cables & Wiring,SUP-102,2072.87,COIL,C,Y
+MRO-1010,Armoured Power Cable 4C x 16 sqmm,Cables & Wiring,SUP-102,470.86,MTR,A,Y
+MRO-1011,Flexible Control Cable 12C x 1.5 sqmm,Cables & Wiring,SUP-102,193.6,MTR,C,Y
+MRO-1012,Single Core 1.5 sqmm Red Wire (90m),Cables & Wiring,SUP-102,1441.13,COIL,B,Y
+MRO-1013,Cat6 UTP Shielded Cable Box 305m,Cables & Wiring,SUP-102,6563.98,BOX,A,Y
+MRO-1014,3-Core Submersible Flat Cable 4 sqmm,Cables & Wiring,SUP-102,244.22,MTR,C,Y
+MRO-1015,Heat Shrinkable Termination Kit 11kV,Cables & Wiring,SUP-110,1905.2,KIT,C,Y
+MRO-1016,DIN Rail Terminal Block 4 sqmm (50pk),CABLES & WIRING,SUP-110,905.37,PKT,B,Y
+MRO-1017,Hex Socket Head Cap Screw M8x30 (100pk),Fasteners,SUP-103,454.63,PKT,C,Y
+MRO-1018,SS304 Hex Bolt M12x50 (50pk),Fasteners,SUP-103,781.01,PKT,C,Y
+MRO-1019,Nyloc Lock Nut M10 Grade 8 (100pk),Fasteners,SUP-103,304.93,PKT,B,Y
+MRO-1020,Spring Washer M12 Zinc Plated (200pk),Fasteners,SUP-103,186.15,PKT,B,Y
+MRO-1021,Anchor Fastener Wedge Type M10x100 (25pk),Fasteners,SUP-103,617.11,PKT,A,Y
+MRO-1022,Threaded Rod M16 x 1000mm GI,Fasteners,SUP-103,229.54,EA,C,Y
+MRO-1023,Pop Rivet Aluminium 4.8x12mm (500pk),fasteners ,SUP-103,440.85,PKT,B,Y
+MRO-1024,Grub Screw M6x12 Allen (100pk),Fasteners,SUP-103,168.18,PKT,C,Y
+MRO-1025,Industrial Safety Helmet HDPE Yellow,Safety Gear,SUP-104,260.76,EA,B,Y
+MRO-1026,Cut-Resistant Nitrile Gloves Size L,Safety Gear,SUP-104,145.12,PAIR,B,Y
+MRO-1027,Full Body Safety Harness Double Lanyard,Safety Gear,SUP-104,1959.85,EA,B,Y
+MRO-1028,Clear Anti-Fog Safety Goggles,Safety Gear,SUP-104,182.57,EA,C,Y
+MRO-1029,Steel Toe Safety Shoes Size 9,Safety Gear,SUP-104,1460.65,PAIR,A,Y
+MRO-1030,High-Vis Reflective Vest Orange,Safety Gear,SUP-104,153.61,EA,B,Y
+MRO-1031,3M N95 Particulate Respirator (20pk),SAFETY GEAR,SUP-109,1163.78,BOX,C,Y
+MRO-1032,Ear Muff Noise Reduction 27dB,Safety Gear,SUP-109,561.07,EA,A,Y
+MRO-1033,MCB 32A Double Pole C-Curve,Switchgear,SUP-105,473.45,EA,B,Y
+MRO-1034,MCCB 100A 3-Pole 25kA,Switchgear,SUP-105,4261.8,EA,A,Y
+MRO-1035,Power Contactor 25A 230V AC Coil,Switchgear,SUP-105,1337.43,EA,C,Y
+MRO-1036,Thermal Overload Relay 9-14A,Switchgear,SUP-105,1154.16,EA,C,Y
+MRO-1037,RCCB 40A 4-Pole 30mA,Switchgear,SUP-110,2678.47,EA,C,Y
+MRO-1038,Digital Panel Voltmeter 0-500V,Switchgear,SUP-110,782.44,EA,B,Y
+MRO-1039,Push Button Station Start/Stop IP65,Switchgear,SUP-110,541.18,EA,B,Y
+MRO-1040,SMPS 24V DC 5A DIN Rail,Switchgear,SUP-110,2230.34,EA,C,Y
+MRO-1041,Solenoid Valve 5/2 Way 24V DC 1/4 BSP,pneumatics & valves ,SUP-106,1713.95,EA,B,Y
+MRO-1042,FRL Unit Air Filter Regulator 3/8 BSP,Pneumatics & Valves,SUP-106,2477.92,EA,C,Y
+MRO-1043,PU Pneumatic Tubing 8mm Blue (100m),Pneumatics & Valves,SUP-106,1876.1,COIL,C,Y
+MRO-1044,Push-In Straight Fitting 8mm x 1/4,Pneumatics & Valves,SUP-106,95.19,EA,B,Y
+MRO-1045,SS316 Ball Valve 1 Inch Flanged,Pneumatics & Valves,SUP-108,2761.24,EA,C,Y
+MRO-1046,Cast Iron Gate Valve 2 Inch PN16,Pneumatics & Valves,SUP-108,3536.56,EA,C,Y
+MRO-1047,Wafer Butterfly Valve 3 Inch EPDM,Pneumatics & Valves,SUP-108,3102.97,EA,B,Y
+MRO-1048,Brass Non-Return Valve 3/4 Inch,Pneumatics & Valves,SUP-108,705.51,EA,B,Y
+MRO-1049,Combination Spanner Set 8-24mm (12pc),Tools & Abrasives,SUP-107,1190.53,SET,C,Y
+MRO-1050,Heavy Duty Pipe Wrench 14 Inch,Tools & Abrasives,SUP-107,721.48,EA,C,Y
+MRO-1051,Digital Vernier Caliper 150mm,Tools & Abrasives,SUP-107,1592.71,EA,B,Y
+MRO-1052,Angle Grinder 4 Inch 850W GWS800,Tools & Abrasives,SUP-111,3390.56,EA,B,Y
+MRO-1053,SDS-Plus Hammer Drill 20mm,Tools & Abrasives,SUP-111,6140.09,EA,C,Y
+MRO-1054,Cut-Off Wheel 4 Inch Metal (25pk),Tools & Abrasives,SUP-109,616.69,PKT,A,Y
+MRO-1055,Flap Disc Zirconia 60 Grit (10pk),Tools & Abrasives,SUP-109,503.39,PKT,B,Y
+MRO-1056,Masking Tape 48mm x 50m (6pk),tools & abrasives ,SUP-109,361.89,PKT,B,Y
+MRO-1057,UPVC Schedule 80 Pipe 1 Inch (3m),Piping & Plumbing,SUP-112,406.23,LEN,C,Y
+MRO-1058,UPVC Elbow 90 Deg 1 Inch,Piping & Plumbing,SUP-112,44.15,EA,C,Y
+MRO-1059,CPVC Ball Valve 3/4 Inch Socket,Piping & Plumbing,SUP-112,212.84,EA,B,Y
+MRO-1060,Solvent Cement Heavy Duty 250ml,Piping & Plumbing,SUP-112,186.3,CAN,B,Y

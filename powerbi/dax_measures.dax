@@ -1,0 +1,120 @@
+// ============================================================================
+// DAX Measures Library — Inventory & Stock-Out Analysis
+// ============================================================================
+
+// --- Core Inventory & Stock-Out KPIs ---
+
+Total SKU-Warehouse Pairs =
+COUNTROWS(fact_inventory_rop)
+
+Stock-Out Items =
+CALCULATE(
+    COUNTROWS(fact_inventory_rop),
+    fact_inventory_rop[stockout_flag] = 1
+)
+
+Stock-Out Rate % =
+DIVIDE([Stock-Out Items], [Total SKU-Warehouse Pairs], 0)
+
+Reorder Alert Items =
+CALCULATE(
+    COUNTROWS(fact_inventory_rop),
+    fact_inventory_rop[reorder_alert_flag] = 1
+)
+
+Dead Stock Items =
+CALCULATE(
+    COUNTROWS(fact_inventory_rop),
+    fact_inventory_rop[zero_sales_flag] = 1
+)
+
+Negative Stock Audit Items =
+CALCULATE(
+    COUNTROWS(fact_inventory_rop),
+    fact_inventory_rop[neg_stock_flag] = 1
+)
+
+Total On-Hand Units =
+SUM(fact_inventory_rop[qty_on_hand_clean])
+
+Total Inventory Value (INR) =
+SUM(fact_inventory_rop[inventory_value_inr])
+
+Dead Stock Capital (INR) =
+CALCULATE(
+    [Total Inventory Value (INR)],
+    fact_inventory_rop[zero_sales_flag] = 1
+)
+
+// --- Reorder Point & Shortfall Metrics ---
+
+Total Shortfall Units =
+SUM(fact_inventory_rop[shortfall_units])
+
+Shortfall Exposure (INR) =
+SUMX(
+    fact_inventory_rop,
+    fact_inventory_rop[shortfall_units] * fact_inventory_rop[unit_cost_inr]
+)
+
+Net Unfunded Shortfall Units =
+SUMX(
+    fact_inventory_rop,
+    MAX(0, fact_inventory_rop[shortfall_units] - fact_inventory_rop[qty_on_order])
+)
+
+Avg Stock Cover Days =
+AVERAGE(fact_inventory_rop[stock_cover_days])
+
+Weighted Stock Cover Days =
+DIVIDE(
+    SUM(fact_inventory_rop[qty_on_hand_clean]),
+    SUM(fact_inventory_rop[avg_daily_demand]),
+    BLANK()
+)
+
+// --- Sales & Demand Metrics (180-Day Window) ---
+
+Total Units Sold (180D) =
+SUM(fact_sales_daily[qty_sold])
+
+Total Revenue (180D INR) =
+SUMX(
+    fact_sales_daily,
+    fact_sales_daily[qty_sold] * fact_sales_daily[unit_price_inr]
+)
+
+Avg Daily Demand =
+AVERAGE(fact_inventory_rop[avg_daily_demand])
+
+// --- Supplier & Lead-Time Variability Metrics ---
+
+Total POs Received =
+COUNTROWS(fact_po_receipts)
+
+Actual Avg Lead Time (Days) =
+AVERAGE(fact_po_receipts[actual_lead_time_days])
+
+Nominal Avg Lead Time (Days) =
+AVERAGE(dim_supplier[nominal_lead_time_days])
+
+Lead-Time Variance (Days) =
+[Actual Avg Lead Time (Days)] - [Nominal Avg Lead Time (Days)]
+
+PO On-Time Delivery % =
+VAR OnTimePOs =
+    COUNTROWS(
+        FILTER(
+            fact_po_receipts,
+            fact_po_receipts[actual_lead_time_days] <= RELATED(dim_supplier[nominal_lead_time_days])
+        )
+    )
+RETURN
+DIVIDE(OnTimePOs, [Total POs Received], 0)
+
+PO Fill Rate % =
+DIVIDE(
+    SUM(fact_po_receipts[qty_received]),
+    SUM(fact_po_receipts[qty_ordered]),
+    0
+)

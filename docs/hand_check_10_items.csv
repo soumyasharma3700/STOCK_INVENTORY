@@ -1,0 +1,11 @@
+sku_id,warehouse_id,sku_name,qty_on_hand_raw,avg_daily_demand,demand_std_dev,avg_lead_time_days,lead_time_std_days,hand_safety_stock_exact,hand_rop_exact,hand_rop_units,pipeline_rop_units,hand_stock_cover_days,stock_status,match
+MRO-1001,WH-DEL,Deep Groove Ball Bearing 6205-2RS,0,1.8889,1.5277,7.7143,0.9512,7.6,22.17,23,23,0.0,Stock-Out,EXACT MATCH
+MRO-1003,WH-BLR,Pillow Block Unit UCP205,0,1.6833,1.2303,9.0,2.2678,8.76,23.91,24,24,0.0,Stock-Out,EXACT MATCH
+MRO-1004,WH-DEL,Spherical Roller Bearing 22210,0,1.75,1.4907,8.0,3.6645,12.66,26.66,27,27,0.0,Stock-Out,EXACT MATCH
+MRO-1001,WH-PUN,Deep Groove Ball Bearing 6205-2RS,54,4.7889,2.6426,8.0,2.582,23.84,62.15,63,63,11.3,Reorder Needed,EXACT MATCH
+MRO-1002,WH-PUN,Tapered Roller Bearing 30206,23,8.1111,3.7265,7.5556,2.8333,41.52,102.8,103,103,2.8,Reorder Needed,EXACT MATCH
+MRO-1002,WH-CHN,Tapered Roller Bearing 30206,49,9.8611,4.5963,7.1111,1.7638,35.11,105.23,106,106,5.0,Reorder Needed,EXACT MATCH
+MRO-1001,WH-BLR,Deep Groove Ball Bearing 6205-2RS,130,3.6556,2.2431,8.1429,2.3401,17.63,47.4,48,48,35.6,Healthy,EXACT MATCH
+MRO-1001,WH-CHN,Deep Groove Ball Bearing 6205-2RS,52,2.8056,1.8524,8.5,1.5166,11.34,35.19,36,36,18.5,Healthy,EXACT MATCH
+MRO-1002,WH-BLR,Tapered Roller Bearing 30206,219,11.1222,4.6685,6.8,2.044,42.55,118.18,119,119,19.7,Healthy,EXACT MATCH
+MRO-1011,WH-PUN,Flexible Control Cable 12C x 1.5 sqmm,-11,0.9222,0.9885,6.5,1.8516,5.02,11.01,12,12,0.0,Stock-Out,EXACT MATCH

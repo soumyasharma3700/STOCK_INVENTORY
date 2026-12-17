@@ -1,0 +1,13 @@
+supplier_id,supplier_name,nominal_lead_time_days,expected_lt_std_days,contract_otif_target,payment_terms
+SUP-101,SKF Industrial Bearings,7,1.8,0.94,Net 60
+SUP-102,Polycab Wires & Cables,5,1.2,0.96,Net 30
+SUP-103,Unbrako Fasteners Ltd,4,0.9,0.97,Net 30
+SUP-104,Karam Safety Equipment,6,1.5,0.92,Net 60
+SUP-105,L&T Switchgear Div,10,3.1,0.88,Net 45
+SUP-106,Festo Pneumatics India,12,3.8,0.85,Net 30
+SUP-107,Taparia Hand Tools,5,1.1,0.95,Net 30
+SUP-108,Audco Valves & Fittings,9,2.6,0.89,Net 30
+SUP-109,3M Industrial Abrasives,6,1.4,0.93,Net 60
+SUP-110,Schneider Electric Ind,11,2.9,0.9,Net 30
+SUP-111,Bosch Power Tools,8,2.2,0.91,Net 60
+SUP-112,Supreme PVC & Piping,4,1.0,0.96,Net 60
