@@ -1,0 +1,48 @@
+table fact_sales_daily
+	lineageTag: b61b8e94-9873-4cd9-9a03-b480c5c5f371
+
+	column txn_id
+		dataType: string
+		lineageTag: 491ebc46-fd02-4249-a270-632c8204b83e
+		summarizeBy: none
+		sourceColumn: txn_id
+
+	column txn_date
+		dataType: dateTime
+		lineageTag: a64ebd59-64c3-4bed-83ec-b74c20aed25d
+		summarizeBy: none
+		sourceColumn: txn_date
+
+	column sku_id
+		dataType: string
+		lineageTag: 5185ce15-089f-4c0d-b798-e9d266677e41
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 5ca8b68a-bbaa-4371-b172-10f30a78d6c0
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column qty_sold
+		dataType: int64
+		lineageTag: fbad5415-5f88-4bff-a509-7f583129ca66
+		summarizeBy: sum
+		sourceColumn: qty_sold
+
+	column unit_price_inr
+		dataType: double
+		lineageTag: e9ff3b23-befe-42e1-90f4-c8f2a1f899ac
+		summarizeBy: none
+		sourceColumn: unit_price_inr
+
+	partition fact_sales_daily = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "\fact_sales_daily.csv"), [Delimiter=",", Columns=6, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"txn_id", type text}, {"txn_date", type date}, {"sku_id", type text}, {"warehouse_id", type text}, {"qty_sold", Int64.Type}, {"unit_price_inr", type number}})
+			in
+				Typed

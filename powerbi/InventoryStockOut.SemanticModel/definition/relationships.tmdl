@@ -1,0 +1,44 @@
+relationship 343bdde5-bfd4-4dde-8b0c-f309c2bb3946
+	fromColumn: fact_inventory_rop.sku_id
+	toColumn: dim_product.sku_id
+	isActive: true
+
+relationship a0188a0d-41bc-4cdc-bd86-f1715f92e480
+	fromColumn: fact_inventory_rop.warehouse_id
+	toColumn: dim_warehouse.warehouse_id
+	isActive: true
+
+relationship d113460e-13da-4aa0-a9a8-e67946850ebf
+	fromColumn: dim_product.supplier_id
+	toColumn: dim_supplier.supplier_id
+	isActive: true
+
+relationship 9f8ee697-5102-4174-97a8-590b5b12ef71
+	fromColumn: fact_sales_daily.sku_id
+	toColumn: dim_product.sku_id
+	isActive: true
+
+relationship bdf93703-3585-40b3-9ebc-2fd5cb3b3a6e
+	fromColumn: fact_sales_daily.warehouse_id
+	toColumn: dim_warehouse.warehouse_id
+	isActive: true
+
+relationship 56980b5c-f067-4f8a-8b95-bb52db3c1f3e
+	fromColumn: fact_sales_daily.txn_date
+	toColumn: dim_date.date_key
+	isActive: true
+
+relationship 3caecde3-2bc2-4c8c-b027-f59af70cc5e2
+	fromColumn: fact_po_receipts.sku_id
+	toColumn: dim_product.sku_id
+	isActive: true
+
+relationship 8361b70f-5378-4c63-9223-0671acdfc590
+	fromColumn: fact_po_receipts.warehouse_id
+	toColumn: dim_warehouse.warehouse_id
+	isActive: true
+
+relationship 3b9fb502-443b-4db3-b551-b5a85c2da773
+	fromColumn: fact_po_receipts.supplier_id
+	toColumn: dim_supplier.supplier_id
+	isActive: false

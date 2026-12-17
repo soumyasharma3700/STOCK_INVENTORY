@@ -1,0 +1,210 @@
+table fact_inventory_rop
+	lineageTag: 3ba546ad-72f4-4284-8670-388e71b779b9
+
+	column snapshot_date
+		dataType: dateTime
+		lineageTag: cb6cb5ac-b9ec-4f97-ac9a-689f0c5184b6
+		summarizeBy: none
+		sourceColumn: snapshot_date
+
+	column sku_id
+		dataType: string
+		lineageTag: a6f73169-eac0-452c-a623-7c1995d537a9
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 378c41e7-ee02-4b2a-ab83-292c3541db41
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column qty_on_hand
+		dataType: int64
+		lineageTag: 414320cd-a8d3-4a8d-8136-b193090fa317
+		summarizeBy: sum
+		sourceColumn: qty_on_hand
+
+	column qty_reserved
+		dataType: int64
+		lineageTag: af28936a-a03a-43c0-971f-fc7b77646a90
+		summarizeBy: sum
+		sourceColumn: qty_reserved
+
+	column qty_on_order
+		dataType: int64
+		lineageTag: e05f5307-c996-4e79-931d-8a8664bb38cd
+		summarizeBy: sum
+		sourceColumn: qty_on_order
+
+	column raw_qty_on_hand
+		dataType: int64
+		lineageTag: c6421a43-374f-4fcc-98b7-abca5532c4cc
+		summarizeBy: sum
+		sourceColumn: raw_qty_on_hand
+
+	column neg_stock_flag
+		dataType: int64
+		lineageTag: bb1a4c2a-74bd-4f77-8e1f-0acc84ff3480
+		summarizeBy: sum
+		sourceColumn: neg_stock_flag
+
+	column qty_on_hand_clean
+		dataType: int64
+		lineageTag: 552998b8-6b62-4427-a17d-e9f9a89a6b41
+		summarizeBy: sum
+		sourceColumn: qty_on_hand_clean
+
+	column supplier_id
+		dataType: string
+		lineageTag: a09adae1-2f24-4402-b17f-d1874cf63d58
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+	column unit_cost_inr
+		dataType: double
+		lineageTag: 85395502-1046-4101-aab6-4886fc1bbbfc
+		summarizeBy: none
+		sourceColumn: unit_cost_inr
+
+	column abc_class
+		dataType: string
+		lineageTag: cd0856b1-1475-494c-a998-f2532c60fb84
+		summarizeBy: none
+		sourceColumn: abc_class
+
+	column nominal_lead_time_days
+		dataType: int64
+		lineageTag: 9ef4c1e2-9aee-4a1e-888c-e00aed351662
+		summarizeBy: none
+		sourceColumn: nominal_lead_time_days
+
+	column expected_lt_std_days
+		dataType: double
+		lineageTag: 26064b24-22ac-4742-b60f-e08da5f96717
+		summarizeBy: none
+		sourceColumn: expected_lt_std_days
+
+	column total_units_sold_180d
+		dataType: int64
+		lineageTag: 61b6a190-a8cc-45c7-91c9-d2e13cd3edaa
+		summarizeBy: sum
+		sourceColumn: total_units_sold_180d
+
+	column active_sale_days
+		dataType: int64
+		lineageTag: 505372c3-689c-49a4-8e71-42ef1716aa0a
+		summarizeBy: sum
+		sourceColumn: active_sale_days
+
+	column avg_daily_demand
+		dataType: double
+		lineageTag: b3749548-95a9-49f3-927b-b72da72f1c18
+		summarizeBy: average
+		sourceColumn: avg_daily_demand
+
+	column demand_std_dev
+		dataType: double
+		lineageTag: abe9a996-a656-45a5-b96a-cef45a023a96
+		summarizeBy: average
+		sourceColumn: demand_std_dev
+
+	column po_count
+		dataType: int64
+		lineageTag: 1331a789-1f53-412b-ad2a-b3b6bca4aaaa
+		summarizeBy: sum
+		sourceColumn: po_count
+
+	column avg_lead_time_days
+		dataType: double
+		lineageTag: b8bf8a8e-0c2e-4fe4-a44e-2bc46ce00801
+		summarizeBy: average
+		sourceColumn: avg_lead_time_days
+
+	column lead_time_std_days
+		dataType: double
+		lineageTag: 81f29ba0-f2be-4726-b002-b4c4d8644e10
+		summarizeBy: average
+		sourceColumn: lead_time_std_days
+
+	column max_lead_time_days
+		dataType: int64
+		lineageTag: 8aacefd5-925f-4cb7-b872-b02e515c6e40
+		summarizeBy: max
+		sourceColumn: max_lead_time_days
+
+	column safety_stock_exact
+		dataType: double
+		lineageTag: af41a788-d2cf-48c8-a6c6-abaac186c1ed
+		summarizeBy: none
+		sourceColumn: safety_stock_exact
+
+	column safety_stock_units
+		dataType: int64
+		lineageTag: 85637202-f6c4-42bc-a00b-f506a286f9b6
+		summarizeBy: sum
+		sourceColumn: safety_stock_units
+
+	column rop_exact
+		dataType: double
+		lineageTag: 2c2181f1-5d5f-4a17-92ef-dfa4f79516cf
+		summarizeBy: none
+		sourceColumn: rop_exact
+
+	column reorder_point_units
+		dataType: int64
+		lineageTag: 0840a580-0478-423e-a593-83a54423a74b
+		summarizeBy: sum
+		sourceColumn: reorder_point_units
+
+	column zero_sales_flag
+		dataType: int64
+		lineageTag: 0169d4b6-d5c9-463a-a236-688d319fdf8c
+		summarizeBy: sum
+		sourceColumn: zero_sales_flag
+
+	column stockout_flag
+		dataType: int64
+		lineageTag: 9b14040c-ec70-4d43-a480-8c23f107a860
+		summarizeBy: sum
+		sourceColumn: stockout_flag
+
+	column stock_cover_days
+		dataType: double
+		lineageTag: 710dccf1-af08-41a0-bf46-b054b42be272
+		summarizeBy: average
+		sourceColumn: stock_cover_days
+
+	column reorder_alert_flag
+		dataType: int64
+		lineageTag: 4eeb19e7-651f-43fd-a6b0-b4fda26b2645
+		summarizeBy: sum
+		sourceColumn: reorder_alert_flag
+
+	column inventory_value_inr
+		dataType: double
+		lineageTag: 04437844-36d8-45ac-a9a4-0c98e6b7910a
+		summarizeBy: sum
+		sourceColumn: inventory_value_inr
+
+	column shortfall_units
+		dataType: int64
+		lineageTag: 7aa2487a-cd3f-4f4d-a654-bb1f681497de
+		summarizeBy: sum
+		sourceColumn: shortfall_units
+
+	column stock_status
+		dataType: string
+		lineageTag: 2a3a07ad-0773-4660-9a6a-5fd92971f1e8
+		summarizeBy: none
+		sourceColumn: stock_status
+
+	partition fact_inventory_rop = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "\fact_inventory_rop.csv"), [Delimiter=",", Columns=33, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"snapshot_date", type date}, {"sku_id", type text}, {"warehouse_id", type text}, {"qty_on_hand", Int64.Type}, {"qty_reserved", Int64.Type}, {"qty_on_order", Int64.Type}, {"raw_qty_on_hand", Int64.Type}, {"neg_stock_flag", Int64.Type}, {"qty_on_hand_clean", Int64.Type}, {"supplier_id", type text}, {"unit_cost_inr", type number}, {"abc_class", type text}, {"nominal_lead_time_days", Int64.Type}, {"expected_lt_std_days", type number}, {"total_units_sold_180d", Int64.Type}, {"active_sale_days", Int64.Type}, {"avg_daily_demand", type number}, {"demand_std_dev", type number}, {"po_count", Int64.Type}, {"avg_lead_time_days", type number}, {"lead_time_std_days", type number}, {"max_lead_time_days", Int64.Type}, {"safety_stock_exact", type number}, {"safety_stock_units", Int64.Type}, {"rop_exact", type number}, {"reorder_point_units", Int64.Type}, {"zero_sales_flag", Int64.Type}, {"stockout_flag", Int64.Type}, {"stock_cover_days", type number}, {"reorder_alert_flag", Int64.Type}, {"inventory_value_inr", type number}, {"shortfall_units", Int64.Type}, {"stock_status", type text}})
+			in
+				Typed

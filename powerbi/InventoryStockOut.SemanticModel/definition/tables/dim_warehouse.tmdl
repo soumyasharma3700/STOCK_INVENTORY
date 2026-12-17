@@ -1,0 +1,30 @@
+table dim_warehouse
+	lineageTag: 309d9e8c-7eda-4714-b4e6-445c171f673b
+
+	column warehouse_id
+		dataType: string
+		lineageTag: 5003b549-9520-44ec-b211-2d4a0678fb2d
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column warehouse_name
+		dataType: string
+		lineageTag: b973690c-ae4c-43ac-8fb9-d6007b121de6
+		summarizeBy: none
+		sourceColumn: warehouse_name
+
+	column region
+		dataType: string
+		lineageTag: fc8fdd43-1dd9-4bac-a7c2-da9d471d4518
+		summarizeBy: none
+		sourceColumn: region
+
+	partition dim_warehouse = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "\dim_warehouse.csv"), [Delimiter=",", Columns=3, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"warehouse_id", type text}, {"warehouse_name", type text}, {"region", type text}})
+			in
+				Typed

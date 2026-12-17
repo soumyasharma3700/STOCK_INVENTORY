@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "InventoryStockOut"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "ddbee4fa-8ffb-4c05-b8f8-5be6fcc38579"
+  }
+}

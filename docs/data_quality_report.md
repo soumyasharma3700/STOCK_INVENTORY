@@ -1,32 +1,19 @@
 # Data Quality Report
 
-**Snapshot Date:** `2026-12-15` | **Analysis Window:** 180 days (`2026-06-19` to `2026-12-15`) | **Source Summary:** `data/processed/data_quality_summary.json`
+Snapshot date: `2026-12-15` (180-day sales window: `2026-06-19` to `2026-12-15`)
 
-## 1. Cleaning & Anomaly Summary
+## Checks and Fixes Applied
 
-| Dataset | Raw Rows | Issue Detected | Count | Resolution Applied | Clean Rows |
-| :--- | ---: | :--- | ---: | :--- | ---: |
-| `products_raw.csv` | 60 | Inconsistent category casing/whitespace | 6 | Normalized via strip + title-case mapping | 60 |
-| `products_raw.csv` | 60 | Missing `unit_cost_inr` | 2 | Imputed using category median unit cost | 60 |
-| `sales_transactions_raw.csv` | 24,367 | Unparseable `txn_date` | 1 | Dropped invalid date row | 24,365 |
-| `sales_transactions_raw.csv` | 24,367 | Future `txn_date` (> `2026-12-15`) | 1 | Dropped future-dated row | 24,365 |
-| `inventory_snapshot_raw.csv` | 203 | Duplicate `(snapshot_date, sku_id, warehouse_id)` | 3 | Deduplicated keeping first occurrence | 200 |
-| `inventory_snapshot_raw.csv` | 203 | Negative `qty_on_hand` | 6 | Preserved in `raw_qty_on_hand`, set `neg_stock_flag = 1`, clamped `qty_on_hand_clean = 0` | 200 |
+| Dataset | Issue Found | Rows Affected | Resolution |
+| --- | --- | ---: | --- |
+| `products_raw.csv` | Inconsistent category casing / trailing spaces (e.g. `fasteners `, `BEARINGS`) | 6 | Trimmed whitespace and normalized to title case. |
+| `products_raw.csv` | Missing `unit_cost_inr` | 2 | Imputed using the category median unit cost. |
+| `sales_transactions_raw.csv` | Unparseable date string (`invalid-date`) | 1 | Dropped during cleaning (`24,367` raw -> `24,365` clean). |
+| `sales_transactions_raw.csv` | Future-dated transaction (`2027-03-10`) | 1 | Dropped as out-of-window record. |
+| `inventory_snapshot_raw.csv` | Duplicate `(snapshot_date, sku_id, warehouse_id)` rows | 3 | Deduplicated keeping first record (`203` raw -> `200` clean). |
+| `inventory_snapshot_raw.csv` | Negative `qty_on_hand` balances (`-1` to `-11` units) | 6 | Preserved in `raw_qty_on_hand`, flagged with `neg_stock_flag = 1`, clamped to `0` for cover calculations, and routed to `AUDIT` in PL/SQL. |
+| `fact_inventory_rop.csv` | Zero-sales SKU-warehouse pairs over 180 days | 26 | Flagged with `zero_sales_flag = 1`; `stock_cover_days` left null instead of dividing by zero. |
 
-## 2. Edge-Case Verification
+## Hand-Check Verification
 
-### Negative Stock Items (6 Rows)
-All 6 negative ERP balances were clamped to `0` for operational stock-cover and shortfall math while remaining flagged for cycle-count reconciliation:
-- `MRO-1011` (`WH-PUN`): raw `-11` -> clean `0` (`Stock-Out`)
-- `MRO-1017` (`WH-CHN`): raw `-3` -> clean `0` (`Stock-Out`)
-- `MRO-1020` (`WH-CHN`): raw `-2` -> clean `0` (`Stock-Out`)
-- `MRO-1023` (`WH-CHN`): raw `-7` -> clean `0` (`Stock-Out`)
-- `MRO-1024` (`WH-BLR`): raw `-1` -> clean `0` (`Stock-Out`)
-- `MRO-1057` (`WH-DEL`): raw `-5` -> clean `0` (`Stock-Out`)
-
-### Zero-Sales Items (26 SKU-Warehouse Pairs)
-- **25 pairs** have positive on-hand stock and zero sales in 180 days -> classified as `Dead Stock` (`reorder_alert_flag = 0`, `stock_cover_days = NULL`).
-- **1 pair** has both zero on-hand stock and zero sales in 180 days -> classified as `Stock-Out` (`stockout_flag = 1`, `reorder_alert_flag = 0`).
-
-### 10-Item Manual Hand-Check (`docs/hand_check_10_items.csv`)
-`python/hand_check_10_items.py` independently recomputes safety stock, ROP, and stock cover days for 10 representative items across `Stock-Out`, `Reorder Needed`, `Healthy`, `Dead Stock`, and negative stock. All 10 items matched the pipeline output with 0 unit difference.
+Ten sample SKU-warehouse combinations (covering Stock-Out, Reorder Needed, Healthy, Dead Stock, and Negative Stock) were recalculated independently in `python/hand_check_10_items.py` and saved to `docs/hand_check_10_items.csv`. All 10 matched the pipeline `reorder_point_units` and `stock_cover_days` exactly.

@@ -1,0 +1,60 @@
+table dim_date
+	lineageTag: e7d8bbf3-e848-47b4-9766-739b44aba405
+
+	column date_key
+		dataType: dateTime
+		lineageTag: cdd21c4f-78d4-4eea-8123-1252dfce11b7
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column year
+		dataType: int64
+		lineageTag: 18166d82-a21b-46bb-a4b1-af34e77a220b
+		summarizeBy: none
+		sourceColumn: year
+
+	column quarter
+		dataType: string
+		lineageTag: efefb733-28db-4175-9d91-dda3e70736e5
+		summarizeBy: none
+		sourceColumn: quarter
+
+	column month_num
+		dataType: int64
+		lineageTag: bc6f47ad-ade1-4409-a09c-61f2d486760f
+		summarizeBy: none
+		sourceColumn: month_num
+
+	column month_name
+		dataType: string
+		lineageTag: 941645a9-010b-44e4-88fd-57d320996a07
+		summarizeBy: none
+		sourceColumn: month_name
+
+	column week_num
+		dataType: int64
+		lineageTag: 1a0a8872-29a1-4ca1-a4fe-00b2058231e2
+		summarizeBy: none
+		sourceColumn: week_num
+
+	column day_of_week
+		dataType: string
+		lineageTag: e029f760-7c49-4bb2-a8af-0d047baf4e71
+		summarizeBy: none
+		sourceColumn: day_of_week
+
+	column is_weekend
+		dataType: int64
+		lineageTag: 6eb59dbf-5c77-4e5b-b4e4-de77b031c78f
+		summarizeBy: none
+		sourceColumn: is_weekend
+
+	partition dim_date = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "\dim_date.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"date_key", type date}, {"year", Int64.Type}, {"quarter", type text}, {"month_num", Int64.Type}, {"month_name", type text}, {"week_num", Int64.Type}, {"day_of_week", type text}, {"is_weekend", Int64.Type}})
+			in
+				Typed

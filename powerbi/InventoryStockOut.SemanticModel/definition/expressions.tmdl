@@ -1,0 +1,2 @@
+expression DataFolder = "C:\\Users\\soumy\\.gemini\\antigravity\\scratch\\inventory-stockout-analysis\\data\\processed" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 48b8e81d-73a6-44de-b5d0-769bd053ad43

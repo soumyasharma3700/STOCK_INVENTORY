@@ -1,0 +1,60 @@
+table dim_product
+	lineageTag: 6f4787f3-5590-43fb-bb76-dd5627718986
+
+	column sku_id
+		dataType: string
+		lineageTag: a02bf51c-cb64-44fe-ae28-01ad50f61706
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column sku_name
+		dataType: string
+		lineageTag: 0bfbb5d7-e387-471e-a30f-fec4c4dd64f4
+		summarizeBy: none
+		sourceColumn: sku_name
+
+	column category
+		dataType: string
+		lineageTag: 8ed28e41-4048-47b2-b870-b6145a4f6b23
+		summarizeBy: none
+		sourceColumn: category
+
+	column supplier_id
+		dataType: string
+		lineageTag: 4add1691-d80b-4d77-979e-b6e43bba32a1
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+	column unit_cost_inr
+		dataType: double
+		lineageTag: 98328123-efb1-46a8-a3f6-475f096c5af8
+		summarizeBy: none
+		sourceColumn: unit_cost_inr
+
+	column uom
+		dataType: string
+		lineageTag: ebbb6f5c-d2bd-40da-83c3-ebcd11b18bbe
+		summarizeBy: none
+		sourceColumn: uom
+
+	column abc_class
+		dataType: string
+		lineageTag: e5621556-05ca-4953-a5db-95330d0e174a
+		summarizeBy: none
+		sourceColumn: abc_class
+
+	column active_flag
+		dataType: string
+		lineageTag: 2f55eaba-aa77-4830-9ba5-913024d8937d
+		summarizeBy: none
+		sourceColumn: active_flag
+
+	partition dim_product = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "\dim_product.csv"), [Delimiter=",", Columns=8, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"sku_id", type text}, {"sku_name", type text}, {"category", type text}, {"supplier_id", type text}, {"unit_cost_inr", type number}, {"uom", type text}, {"abc_class", type text}, {"active_flag", type text}})
+			in
+				Typed

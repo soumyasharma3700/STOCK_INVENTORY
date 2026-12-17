@@ -1,0 +1,256 @@
+{
+  "config": "{\"version\": \"5.53\", \"themeCollection\": {\"baseTheme\": {\"name\": \"CY24SU06\", \"version\": \"5.53\", \"type\": 2}}}",
+  "layoutOptimization": 0,
+  "resourcePackages": [],
+  "sections": [
+    {
+      "name": "ReportSection1",
+      "displayName": "Executive Overview",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1,
+          "width": 200,
+          "height": 70,
+          "config": "{\"name\": \"slicer_wh\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_warehouse.warehouse_name\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_warehouse\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"warehouse_name\"}, \"Name\": \"dim_warehouse.warehouse_name\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Warehouse'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 230,
+          "y": 15,
+          "z": 1,
+          "width": 200,
+          "height": 70,
+          "config": "{\"name\": \"slicer_cat\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_product.category\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_product\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 440,
+          "y": 15,
+          "z": 1,
+          "width": 160,
+          "height": 70,
+          "config": "{\"name\": \"slicer_abc\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_product.abc_class\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_product\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"abc_class\"}, \"Name\": \"dim_product.abc_class\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'ABC Class'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 610,
+          "y": 15,
+          "z": 1,
+          "width": 200,
+          "height": 70,
+          "config": "{\"name\": \"slicer_status\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_inventory_rop.stock_status\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"fact_inventory_rop\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"stock_status\"}, \"Name\": \"fact_inventory_rop.stock_status\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Stock Status'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 100,
+          "z": 1,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"kpi_val\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Inventory Value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Inventory Value\"}, \"Name\": \"_Measures.Total Inventory Value\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Inventory Value'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 225,
+          "y": 100,
+          "z": 1,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"kpi_so\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Stock-Out Count\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Stock-Out Count\"}, \"Name\": \"_Measures.Stock-Out Count\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Stock-Out Positions'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 430,
+          "y": 100,
+          "z": 1,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"kpi_sor\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Stock-Out Rate %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Stock-Out Rate %\"}, \"Name\": \"_Measures.Stock-Out Rate %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Stock-Out Rate'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 635,
+          "y": 100,
+          "z": 1,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"kpi_rop\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Reorder Alerts\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Reorder Alerts\"}, \"Name\": \"_Measures.Reorder Alerts\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Reorder Alerts'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 840,
+          "y": 100,
+          "z": 1,
+          "width": 195,
+          "height": 100,
+          "config": "{\"name\": \"kpi_cov\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg Stock Cover Days\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Stock Cover Days\"}, \"Name\": \"_Measures.Avg Stock Cover Days\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Cover (Days)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 1045,
+          "y": 100,
+          "z": 1,
+          "width": 210,
+          "height": 100,
+          "config": "{\"name\": \"kpi_dead\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Dead Stock Value\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Dead Stock Value\"}, \"Name\": \"_Measures.Dead Stock Value\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Dead Stock Value'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 215,
+          "z": 1,
+          "width": 580,
+          "height": 240,
+          "config": "{\"name\": \"bar_status\", \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"fact_inventory_rop.stock_status\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.SKU-Warehouse Positions\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"fact_inventory_rop\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"stock_status\"}, \"Name\": \"fact_inventory_rop.stock_status\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"SKU-Warehouse Positions\"}, \"Name\": \"_Measures.SKU-Warehouse Positions\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Positions by Stock Status'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 615,
+          "y": 215,
+          "z": 1,
+          "width": 640,
+          "height": 240,
+          "config": "{\"name\": \"col_cat_drill\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_product.category\", \"active\": true}, {\"queryRef\": \"dim_product.sku_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Stock-Out Count\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"sku_name\"}, \"Name\": \"dim_product.sku_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Stock-Out Count\"}, \"Name\": \"_Measures.Stock-Out Count\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Stock-Outs by Category (Drill to SKU)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 470,
+          "z": 1,
+          "width": 1235,
+          "height": 235,
+          "config": "{\"name\": \"tbl_alerts\", \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"fact_inventory_rop.warehouse_id\"}, {\"queryRef\": \"dim_product.sku_id\"}, {\"queryRef\": \"dim_product.sku_name\"}, {\"queryRef\": \"dim_product.abc_class\"}, {\"queryRef\": \"fact_inventory_rop.raw_qty_on_hand\"}, {\"queryRef\": \"fact_inventory_rop.reorder_point_units\"}, {\"queryRef\": \"fact_inventory_rop.stock_cover_days\"}, {\"queryRef\": \"fact_inventory_rop.shortfall_units\"}, {\"queryRef\": \"fact_inventory_rop.stock_status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"fact_inventory_rop\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"dim_product\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"warehouse_id\"}, \"Name\": \"fact_inventory_rop.warehouse_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"sku_id\"}, \"Name\": \"dim_product.sku_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"sku_name\"}, \"Name\": \"dim_product.sku_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"abc_class\"}, \"Name\": \"dim_product.abc_class\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"raw_qty_on_hand\"}, \"Name\": \"fact_inventory_rop.raw_qty_on_hand\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"reorder_point_units\"}, \"Name\": \"fact_inventory_rop.reorder_point_units\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"stock_cover_days\"}, \"Name\": \"fact_inventory_rop.stock_cover_days\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"shortfall_units\"}, \"Name\": \"fact_inventory_rop.shortfall_units\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"stock_status\"}, \"Name\": \"fact_inventory_rop.stock_status\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Actionable Stock-Out & Reorder Table'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 0
+    },
+    {
+      "name": "ReportSection2",
+      "displayName": "Reorder Point & Cover",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\": \"p2_slicer_wh\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_warehouse.warehouse_name\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_warehouse\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"warehouse_name\"}, \"Name\": \"dim_warehouse.warehouse_name\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Warehouse'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 250,
+          "y": 15,
+          "z": 1,
+          "width": 220,
+          "height": 70,
+          "config": "{\"name\": \"p2_slicer_cat\", \"singleVisual\": {\"visualType\": \"slicer\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_product.category\", \"active\": true}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t\", \"Entity\": \"dim_product\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}]}, \"objects\": {\"data\": [{\"properties\": {\"mode\": {\"expr\": {\"Literal\": {\"Value\": \"'Dropdown'\"}}}}}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Category'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 100,
+          "z": 1,
+          "width": 600,
+          "height": 260,
+          "config": "{\"name\": \"p2_bar_cov\", \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_product.category\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Avg Stock Cover Days\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"category\"}, \"Name\": \"dim_product.category\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Stock Cover Days\"}, \"Name\": \"_Measures.Avg Stock Cover Days\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Stock Cover Days by Category'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 640,
+          "y": 100,
+          "z": 1,
+          "width": 615,
+          "height": 260,
+          "config": "{\"name\": \"p2_col_rep\", \"singleVisual\": {\"visualType\": \"clusteredColumnChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_warehouse.warehouse_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Replenishment Cost\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_warehouse\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"warehouse_name\"}, \"Name\": \"dim_warehouse.warehouse_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Replenishment Cost\"}, \"Name\": \"_Measures.Replenishment Cost\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Replenishment Cost by Warehouse'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 375,
+          "z": 1,
+          "width": 1235,
+          "height": 330,
+          "config": "{\"name\": \"p2_tbl_rop\", \"singleVisual\": {\"visualType\": \"tableEx\", \"projections\": {\"Values\": [{\"queryRef\": \"dim_product.sku_id\"}, {\"queryRef\": \"dim_product.sku_name\"}, {\"queryRef\": \"dim_warehouse.warehouse_name\"}, {\"queryRef\": \"fact_inventory_rop.avg_daily_demand\"}, {\"queryRef\": \"fact_inventory_rop.avg_lead_time_days\"}, {\"queryRef\": \"fact_inventory_rop.safety_stock_units\"}, {\"queryRef\": \"fact_inventory_rop.reorder_point_units\"}, {\"queryRef\": \"fact_inventory_rop.qty_on_hand_clean\"}, {\"queryRef\": \"fact_inventory_rop.stock_cover_days\"}, {\"queryRef\": \"fact_inventory_rop.stock_status\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"t0\", \"Entity\": \"dim_product\", \"Type\": 0}, {\"Name\": \"t1\", \"Entity\": \"dim_warehouse\", \"Type\": 0}, {\"Name\": \"t2\", \"Entity\": \"fact_inventory_rop\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sku_id\"}, \"Name\": \"dim_product.sku_id\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t0\"}}, \"Property\": \"sku_name\"}, \"Name\": \"dim_product.sku_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t1\"}}, \"Property\": \"warehouse_name\"}, \"Name\": \"dim_warehouse.warehouse_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"avg_daily_demand\"}, \"Name\": \"fact_inventory_rop.avg_daily_demand\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"avg_lead_time_days\"}, \"Name\": \"fact_inventory_rop.avg_lead_time_days\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"safety_stock_units\"}, \"Name\": \"fact_inventory_rop.safety_stock_units\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"reorder_point_units\"}, \"Name\": \"fact_inventory_rop.reorder_point_units\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"qty_on_hand_clean\"}, \"Name\": \"fact_inventory_rop.qty_on_hand_clean\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"stock_cover_days\"}, \"Name\": \"fact_inventory_rop.stock_cover_days\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"t2\"}}, \"Property\": \"stock_status\"}, \"Name\": \"fact_inventory_rop.stock_status\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Reorder Point & Stock Cover Detail'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 1
+    },
+    {
+      "name": "ReportSection3",
+      "displayName": "Supplier Lead Time & Demand",
+      "visualContainers": [
+        {
+          "x": 20,
+          "y": 15,
+          "z": 1,
+          "width": 260,
+          "height": 100,
+          "config": "{\"name\": \"p3_kpi_lt\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Avg Actual Lead Time\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Actual Lead Time\"}, \"Name\": \"_Measures.Avg Actual Lead Time\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Actual Lead Time (Days)'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 295,
+          "y": 15,
+          "z": 1,
+          "width": 260,
+          "height": 100,
+          "config": "{\"name\": \"p3_kpi_ot\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.On-Time PO %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"On-Time PO %\"}, \"Name\": \"_Measures.On-Time PO %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Supplier On-Time %'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 570,
+          "y": 15,
+          "z": 1,
+          "width": 260,
+          "height": 100,
+          "config": "{\"name\": \"p3_kpi_sold\", \"singleVisual\": {\"visualType\": \"card\", \"projections\": {\"Values\": [{\"queryRef\": \"_Measures.Total Units Sold 180D\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Units Sold 180D\"}, \"Name\": \"_Measures.Total Units Sold 180D\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'180-Day Units Sold'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 130,
+          "z": 1,
+          "width": 610,
+          "height": 270,
+          "config": "{\"name\": \"p3_bar_sup_lt\", \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_supplier.supplier_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Avg Actual Lead Time\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_supplier\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"supplier_name\"}, \"Name\": \"dim_supplier.supplier_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Avg Actual Lead Time\"}, \"Name\": \"_Measures.Avg Actual Lead Time\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Avg Actual Lead Time by Supplier'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 645,
+          "y": 130,
+          "z": 1,
+          "width": 610,
+          "height": 270,
+          "config": "{\"name\": \"p3_bar_sup_ot\", \"singleVisual\": {\"visualType\": \"clusteredBarChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_supplier.supplier_name\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.On-Time PO %\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_supplier\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"supplier_name\"}, \"Name\": \"dim_supplier.supplier_name\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"On-Time PO %\"}, \"Name\": \"_Measures.On-Time PO %\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'On-Time Delivery % by Supplier'\"}}}}}]}}}",
+          "filters": "[]"
+        },
+        {
+          "x": 20,
+          "y": 415,
+          "z": 1,
+          "width": 1235,
+          "height": 290,
+          "config": "{\"name\": \"p3_line_sales\", \"singleVisual\": {\"visualType\": \"lineChart\", \"projections\": {\"Category\": [{\"queryRef\": \"dim_date.month_name\", \"active\": true}, {\"queryRef\": \"dim_date.date_key\", \"active\": true}], \"Y\": [{\"queryRef\": \"_Measures.Total Units Sold 180D\"}]}, \"prototypeQuery\": {\"Version\": 2, \"From\": [{\"Name\": \"c\", \"Entity\": \"dim_date\", \"Type\": 0}, {\"Name\": \"m\", \"Entity\": \"_Measures\", \"Type\": 0}], \"Select\": [{\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"month_name\"}, \"Name\": \"dim_date.month_name\"}, {\"Column\": {\"Expression\": {\"SourceRef\": {\"Source\": \"c\"}}, \"Property\": \"date_key\"}, \"Name\": \"dim_date.date_key\"}, {\"Measure\": {\"Expression\": {\"SourceRef\": {\"Source\": \"m\"}}, \"Property\": \"Total Units Sold 180D\"}, \"Name\": \"_Measures.Total Units Sold 180D\"}]}, \"vcObjects\": {\"title\": [{\"properties\": {\"show\": {\"expr\": {\"Literal\": {\"Value\": \"true\"}}}, \"text\": {\"expr\": {\"Literal\": {\"Value\": \"'Daily & Monthly Demand Trend (Drill-Down)'\"}}}}}]}}}",
+          "filters": "[]"
+        }
+      ],
+      "config": "{}",
+      "displayOption": 1,
+      "width": 1280,
+      "height": 720,
+      "ordinal": 2
+    }
+  ]
+}

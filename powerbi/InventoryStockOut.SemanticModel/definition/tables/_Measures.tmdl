@@ -1,0 +1,60 @@
+table _Measures
+	lineageTag: 5c139401-d784-40ef-9387-0f27e050d155
+
+	measure 'Total Inventory Value' = SUM(fact_inventory_rop[inventory_value_inr])
+		formatString: ₹#,##0
+		lineageTag: d6fecfbb-6e86-4ee4-a97d-19acf5da78d0
+
+	measure 'SKU-Warehouse Positions' = COUNTROWS(fact_inventory_rop)
+		formatString: #,##0
+		lineageTag: db261aa5-4a80-4f75-bb6a-a8fac49b27c1
+
+	measure 'Stock-Out Count' = CALCULATE(COUNTROWS(fact_inventory_rop), fact_inventory_rop[stockout_flag] = 1)
+		formatString: #,##0
+		lineageTag: d566e943-f164-4689-8a60-ce2f86117e82
+
+	measure 'Stock-Out Rate %' = DIVIDE([Stock-Out Count], [SKU-Warehouse Positions], 0)
+		formatString: 0.0%
+		lineageTag: c0fa087f-064e-4078-b247-686b2eb7060a
+
+	measure 'Reorder Alerts' = CALCULATE(COUNTROWS(fact_inventory_rop), fact_inventory_rop[reorder_alert_flag] = 1)
+		formatString: #,##0
+		lineageTag: eeb8798b-12fe-40c3-bc3c-e1c80b1464f6
+
+	measure 'Negative Stock Flags' = CALCULATE(COUNTROWS(fact_inventory_rop), fact_inventory_rop[neg_stock_flag] = 1)
+		formatString: #,##0
+		lineageTag: ae3853d8-619e-4c45-a96d-f6c30bd25163
+
+	measure 'Avg Stock Cover Days' = CALCULATE(AVERAGE(fact_inventory_rop[stock_cover_days]), fact_inventory_rop[zero_sales_flag] = 0)
+		formatString: 0.0
+		lineageTag: 77bfba59-6541-4521-a15d-d14c74c5d22b
+
+	measure 'Dead Stock Value' = CALCULATE(SUM(fact_inventory_rop[inventory_value_inr]), fact_inventory_rop[stock_status] = "Dead Stock")
+		formatString: ₹#,##0
+		lineageTag: de8ad2f0-7743-4da9-8825-ff8605f2d52c
+
+	measure 'Replenishment Cost' = SUMX(fact_inventory_rop, fact_inventory_rop[shortfall_units] * RELATED(dim_product[unit_cost_inr]))
+		formatString: ₹#,##0
+		lineageTag: decb6669-813e-4562-934b-28d3b3455928
+
+	measure 'Total Units Sold 180D' = SUM(fact_sales_daily[qty_sold])
+		formatString: #,##0
+		lineageTag: ba984a11-1452-4c75-85fd-1139b811b3aa
+
+	measure 'Avg Actual Lead Time' = AVERAGE(fact_po_receipts[actual_lead_time_days])
+		formatString: 0.0
+		lineageTag: 367f0d12-2c9d-4935-abde-6de30668460c
+
+	measure 'On-Time PO %' = DIVIDE(CALCULATE(COUNTROWS(fact_po_receipts), FILTER(fact_po_receipts, fact_po_receipts[actual_lead_time_days] <= RELATED(dim_supplier[nominal_lead_time_days]))), COUNTROWS(fact_po_receipts), 0)
+		formatString: 0.0%
+		lineageTag: 9d219533-8402-44b7-a0f0-0d349febd5f4
+
+	partition _Measures = calculated
+		mode: import
+		source = ROW("Placeholder", 1)
+
+	column Placeholder
+		dataType: int64
+		isHidden
+		lineageTag: 63474b6a-13f4-4842-9657-908cbb9c6f5e
+		sourceColumn: [Placeholder]

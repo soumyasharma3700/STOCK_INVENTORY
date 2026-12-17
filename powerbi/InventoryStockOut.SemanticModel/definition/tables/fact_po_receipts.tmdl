@@ -1,0 +1,66 @@
+table fact_po_receipts
+	lineageTag: c754a4f3-2cef-4e41-bc2f-e18282fd6e23
+
+	column po_number
+		dataType: string
+		lineageTag: f79f8e53-d625-4a73-bebb-583e71fd2394
+		summarizeBy: none
+		sourceColumn: po_number
+
+	column sku_id
+		dataType: string
+		lineageTag: 5564e223-e0d1-4ed4-a255-e029821d8d2b
+		summarizeBy: none
+		sourceColumn: sku_id
+
+	column supplier_id
+		dataType: string
+		lineageTag: 3650d68b-248b-4c5e-aca1-171af2d4c22d
+		summarizeBy: none
+		sourceColumn: supplier_id
+
+	column warehouse_id
+		dataType: string
+		lineageTag: d06ae652-0239-4b40-bdbc-f626dfc70fcf
+		summarizeBy: none
+		sourceColumn: warehouse_id
+
+	column order_date
+		dataType: dateTime
+		lineageTag: 30a920b5-68ea-425d-8894-b82fae40cf13
+		summarizeBy: none
+		sourceColumn: order_date
+
+	column receipt_date
+		dataType: dateTime
+		lineageTag: dda72675-eb0c-4225-b0c0-1b95e30ef932
+		summarizeBy: none
+		sourceColumn: receipt_date
+
+	column qty_ordered
+		dataType: int64
+		lineageTag: 890cdd07-2097-4e44-ab70-92ea7193797b
+		summarizeBy: sum
+		sourceColumn: qty_ordered
+
+	column qty_received
+		dataType: int64
+		lineageTag: 7b805b07-5924-4afd-8ed6-bcb54fc999e2
+		summarizeBy: sum
+		sourceColumn: qty_received
+
+	column actual_lead_time_days
+		dataType: int64
+		lineageTag: 27ee4bd8-e27c-4643-8b24-1d4b74ebde4a
+		summarizeBy: average
+		sourceColumn: actual_lead_time_days
+
+	partition fact_po_receipts = m
+		mode: import
+		source =
+			let
+				Source = Csv.Document(File.Contents(DataFolder & "\fact_po_receipts.csv"), [Delimiter=",", Columns=9, Encoding=65001, QuoteStyle=QuoteStyle.None]),
+				Promoted = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),
+				Typed = Table.TransformColumnTypes(Promoted, {{"po_number", type text}, {"sku_id", type text}, {"supplier_id", type text}, {"warehouse_id", type text}, {"order_date", type date}, {"receipt_date", type date}, {"qty_ordered", Int64.Type}, {"qty_received", Int64.Type}, {"actual_lead_time_days", Int64.Type}})
+			in
+				Typed
